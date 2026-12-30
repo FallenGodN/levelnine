@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEVEL NINE: рецепція і бот</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="LEVEL NINE: рецепція і бот">
+<meta property="og:description" content="Демо з вигаданими даними. Сайт рецепції та Telegram-бот працюють разом.">
+<meta name="claude:search" content="Демо сайту рецепції спортзалу: пошук клієнта, прихід, продаж абонементів і бару, каса, цифри для власника. Усі люди, продажі й суми вигадані. Темна й світла тема.">
+<meta name="theme-color" content="#171412">
+<link rel="icon" href="icon.svg">
+<script src="look.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=Fira+Sans+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&display=swap&text=0123456789%3A.%2C%C2%A0%25%2B%E2%88%92">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div id="stick" hidden></div>
+<div id="login"><div class="art"></div><div class="box"><h1>Готую демо</h1><p class="mute">Створюю вигаданий клуб: 240 клієнтів і чотири місяці продажів. Це кілька секунд.</p></div></div>
+<div id="shell" hidden>
+  <nav id="rail" aria-label="Розділи"></nav>
+  <div id="body">
+    <header id="top">
+      <div class="find">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Останні 4 цифри або прізвище" aria-label="Знайти клієнта" role="combobox" aria-expanded="false" aria-controls="hits">
+        <div id="hits" role="listbox" hidden></div>
+      </div>
+      <button class="btn" data-a="addClient"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Новий клієнт</button>
+      <button id="shift" data-a="go" data-v="till"></button>
+      <button class="btn ask" data-a="help" title="Довідка (F1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 1.9M12 16.9v.1"/></svg><span>Що тут є</span></button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<button id="phoneback" class="btn go" data-p="back" hidden>Показати телефон із ботом</button>
+<aside id="phone" aria-label="Телефон із ботом" hidden><div class="tgh"></div><div class="tgchat" role="log" aria-live="polite"></div><div class="tgre" hidden><span></span><button data-p="reNo" aria-label="Не відповідати"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form class="tgin"><input type="text" autocomplete="off" maxlength="1000" enterkeyhint="send" aria-label="Повідомлення боту"><button aria-label="Надіслати"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form><div class="tgkeys"></div><div class="tgpop" hidden><div><p></p><button data-p="popNo">Гаразд</button></div></div><div class="tgpay" hidden></div></aside>
+<dialog id="modal"></dialog>
+<div id="tour" role="dialog" aria-label="Пояснення" hidden><div class="hole"></div><div class="say" aria-live="polite"></div></div>
+<div id="tip" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-asm.js" integrity="sha384-04xICOv9QH4nIHeW9MhVi+rzSYpaWEc5wgg8nNu0tjhZAnVs2EtQj0JgwqQRDW+x" crossorigin="anonymous"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script src="views.js"></script>
+<script src="owner.js"></script>
+<script src="help.js"></script>
+<script src="phone.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
